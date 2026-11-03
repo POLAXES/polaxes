@@ -1,267 +1,1191 @@
-<!DOCTYPE html>
+<!doctype html>
 
 <html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="POL-AXES is a multidisciplinary research team developing new methods for understanding political opinions and complex social data." name="description"/>
-<title>POL-AXES | Multidisciplinary Research Team</title>
-<link href="css/vendor.css" rel="stylesheet"/>
-<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" rel="stylesheet"/>
-<link href="polaxes_style_blue_red.css" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
-<style>
-    :root { --pol-navy: #192e53; --pol-red: #a73b45; --pol-text: #273142; --pol-line: #e2e7ee; }
-    html { scroll-behavior: smooth; }
-    body { font-family: Roboto, Arial, sans-serif; color: var(--pol-text); background: #fff; }
-    #header-nav { z-index: 1020; border-right: 1px solid var(--pol-line); overflow-y: auto; }
-    .site-logo img { max-width: 185px; }
-    #one-page-menu .nav-link { color: var(--pol-navy); padding: .65rem 0; font-weight: 500; }
-    #one-page-menu .nav-link:hover, #one-page-menu .nav-link.active { color: var(--pol-red); }
-    .email-links a { color: var(--pol-navy); text-decoration: none; font-size: .93rem; overflow-wrap: anywhere; }
-    .email-links a:hover { color: var(--pol-red); }
-    .menu-btn { display: none; }
-    .page-section { padding: 5.5rem 0; border-bottom: 1px solid var(--pol-line); scroll-margin-top: 24px; }
-    .section-kicker { text-transform: uppercase; letter-spacing: .16em; font-weight: 700; color: var(--pol-red); font-size: .78rem; }
-    .section-heading { font-weight: 700; color: var(--pol-navy); margin: .65rem 0 1.6rem; }
-    .intro-title { font-size: clamp(3.3rem, 8vw, 7.4rem); letter-spacing: -.055em; font-weight: 900; line-height: .96; color: var(--pol-navy); }
-    .lead-statement { font-size: clamp(1.2rem, 2vw, 1.65rem); line-height: 1.4; color: var(--pol-navy); font-weight: 500; }
-    .section-copy { line-height: 1.85; font-size: 1.06rem; }
-    .home-logo { width: 100%; max-width: 275px; height: auto; }
-    .home-hero { min-height: 72vh; display: flex; align-items: center; }
-    .small-card { height: 100%; padding: 1.65rem; border: 1px solid var(--pol-line); border-radius: .55rem; background: #fff; }
-    .small-card h3 { color: var(--pol-navy); font-size: 1.25rem; font-weight: 700; }
-    .small-card p:last-child { margin-bottom: 0; }
-    .person-name { font-size: 1.2rem; margin-bottom: .4rem; }
-    .person-affiliation { font-size: .94rem; color: #667183; }
-    .project-card { background: #f8f9fc; padding: clamp(1.5rem, 3.5vw, 3rem); border-left: 4px solid var(--pol-red); }
-    .project-card h3 { color: var(--pol-navy); font-weight: 700; }
-    .funding-logo { max-width: 250px; width: 100%; height: auto; }
-    .project-illustration { max-height: 295px; object-fit: contain; }
-    .link-more { color: var(--pol-red); font-weight: 700; text-decoration: none; }
-    .link-more:hover { text-decoration: underline; color: var(--pol-navy); }
-    .muted-note { color: #647083; font-size: .92rem; }
-    .site-footer { color: #667183; font-size: .85rem; padding: 1.5rem 0 2.5rem; }
-    @media (max-width: 991.98px) {
-      #header-nav { width: min(290px, 86vw); transform: translateX(-105%); transition: transform .25s ease; box-shadow: 8px 0 25px rgba(0,0,0,.07); }
-      body.nav-open #header-nav { transform: translateX(0); }
-      .menu-btn { display: flex; position: fixed; z-index: 1030; top: 1rem; right: 1rem; width: 46px; height: 46px; border-radius: 50%; align-items: center; justify-content: center; background: #fff !important; box-shadow: 0 1px 12px rgba(0,0,0,.15); font-size: 1.45rem; color: var(--pol-navy); }
-      .home-hero { min-height: 0; padding-top: 3rem; }
-      .page-section { padding: 4rem 0; }
-    }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } #header-nav { transition: none; } }
-  
-    .person-tenure { font-size: .87rem; color: #566477; }
-    .survey-resources .btn { white-space: normal; text-align: left; }
-</style>
-<style>
-    .contact-link { display: inline-flex; align-items: center; gap: .42rem; text-decoration: none; color: var(--pol-red); font-weight: 600; }
-    .contact-link:hover { color: var(--pol-navy); text-decoration: underline; }
-    .contact-link svg { flex-shrink: 0; }
-    .contact-links { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.3rem; margin-top: .6rem; }
-</style></head>
-<body class="bg-body homepage post-template" data-bs-spy="scroll" data-bs-target="#one-page-menu" tabindex="0">
-<!-- Mobile navigation toggle -->
-<button aria-controls="header-nav" aria-expanded="false" aria-label="Toggle navigation" class="menu-btn border-0" type="button">☰</button>
-<div class="container-fluid overflow-hidden">
-<header class="col-lg-2 position-fixed px-4 px-xl-5 bg-white h-100" id="header-nav">
-<div class="header-wrap d-flex flex-column justify-content-between h-100">
-<div class="navigation">
-<div class="site-logo mt-5">
-<a aria-label="POL-AXES home" href="#home"><img alt="POL-AXES logo" class="img-fluid" src="images/main-logo.png"/></a>
-</div>
-<nav aria-label="Main navigation" class="vertical-menu my-5" id="one-page-menu">
-<ul class="menu-list list-unstyled">
-<li><a class="nav-link" href="#home">Home</a></li>
-<li><a class="nav-link" href="#team">Our Team</a></li>
-<li><a class="nav-link" href="#research">Research</a></li>
-<li><a class="nav-link" href="#projects">Current Projects</a></li>
-<li><a class="nav-link" href="#events">Events</a></li>
-<li><a class="nav-link" href="#contact">Contact Us</a></li>
-</ul>
-</nav>
-</div>
-<div class="mt-4">
-<div class="email-links"><a class="py-3 my-3 border-bottom d-flex contact-link" href="mailto:polaxes@cunef.edu">polaxes@cunef.edu</a></div>
-
-</div>
-</div>
-</header>
-<main class="col-lg-10 offset-lg-2">
-<div class="container">
-<div class="px-1 mx-1 px-xl-5 mx-xl-5">
-<!-- HOME: team identity, not the title of a funded project -->
-<section class="page-section" id="home">
-<div class="row home-hero align-items-center gy-4">
-<div class="col-lg-4 text-center"><img alt="POL-AXES research team logo" class="home-logo img-fluid" src="images/banner-image.png"/></div>
-<div class="col-lg-8">
-<span class="section-kicker">Multidisciplinary research team</span>
-<h1 class="intro-title my-3">POL-AXES</h1>
-<p class="lead-statement mt-4">Developing new ways to understand political opinions and complex social data.</p>
-<p class="section-copy mb-0">POL-AXES brings together mathematicians and researchers from different branches of the social sciences, including sociology and economics, to address methodological and substantive questions across disciplines.</p>
-</div>
-</div>
-<div class="row mt-3 mt-lg-0"><div class="col-lg-10 offset-lg-1 section-copy">
-<p>Our first line of research explores new ways of clustering respondents in opinion surveys. These methods can also be adapted to other forms of opinion and information gathering, as well as to related questions that arise along the way.</p>
-<p>A large part of the team specializes in <strong>Topological Data Analysis (TDA)</strong>, a data analysis approach built around a closely related question: <strong>What shape does the data have?</strong></p>
-<p class="mb-0">Our methodological work is guided by substantive questions in the social sciences. Bringing these perspectives together is central to how we approach research.</p>
-</div></div>
-</section>
-<!-- TEAM: membership without PI designation -->
-<section class="page-section" id="team">
-<span class="section-kicker">People</span>
-<h2 class="section-heading display-5">Our Team</h2>
-<p class="section-copy mb-4">Our team combines expertise in mathematics and the social sciences across several institutions.</p>
-<div class="row g-3">
-<div class="col-md-6 col-xl-4"><article class="small-card h-100">
-<h3 class="person-name">Manuel Mellado Cuerno</h3>
-<p class="person-affiliation">CUNEF Universidad</p><p class="person-tenure mb-2"><strong>With POL-AXES: </strong>December 2024 – Present</p>
-<div class="contact-links"><a class="contact-link" href="mailto:manuel.mellado@cunef.edu"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17" xmlns="http://www.w3.org/2000/svg"><rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>Email</a><a class="link-more contact-link" href="https://manuelcuerno.github.io/personalpage/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>Website</a></div>
-</article></div>
-<div class="col-md-6 col-xl-4"><article class="small-card h-100">
-<h3 class="person-name">Fernando Galaz-García</h3>
-<p class="person-affiliation">Durham University</p><p class="person-tenure mb-2"><strong>With POL-AXES: </strong>December 2024 – Present</p>
-<div class="contact-links"><a class="contact-link" href="mailto:fernando.galaz-garcia@durham.ac.uk"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17" xmlns="http://www.w3.org/2000/svg"><rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>Email</a><a class="link-more contact-link" href="https://duracuk-www01-production.terminalfour.net/departments/academic/mathematical-sciences/research/areas/geometry-and-topology/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>Website</a></div>
-</article></div>
-<div class="col-md-6 col-xl-4"><article class="small-card h-100">
-<h3 class="person-name">Sergio Galaz-García</h3>
-<p class="person-affiliation">CUNEF Universidad</p><p class="person-tenure mb-2"><strong>With POL-AXES: </strong>December 2024 – Present</p>
-<div class="contact-links"><a class="contact-link" href="mailto:sergio.galaz@cunef.edu"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17" xmlns="http://www.w3.org/2000/svg"><rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>Email</a><a class="link-more contact-link" href="https://www.sergiogalazgarcia.com/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>Website</a></div>
-</article></div>
-<div class="col-md-6 col-xl-4"><article class="small-card h-100">
-<h3 class="person-name">Victoria Pelayo Alvaredo</h3>
-<p class="person-affiliation">Universidad Autónoma de Madrid</p><p class="person-tenure mb-2"><strong>With POL-AXES: </strong>December 2024 – Present</p>
-<div class="contact-links"><a class="contact-link" href="mailto:victoria.pelayo@uam.es"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17" xmlns="http://www.w3.org/2000/svg"><rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>Email</a><a class="link-more contact-link" href="https://www.uam.es/ciencias/facultad/departamentos/matematicas/listado-pdif" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>Website</a></div>
-</article></div>
-<div class="col-md-6 col-xl-4"><article class="small-card h-100">
-<h3 class="person-name">Telmo Pérez-Izquierdo</h3>
-<p class="person-affiliation">Universidad del País Vasco (UPV/EHU)</p><p class="person-tenure mb-2"><strong>With POL-AXES: </strong>December 2024 – Present</p>
-<div class="contact-links"><a class="contact-link" href="mailto:telmo.perezizquierdo@ehu.eus"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17" xmlns="http://www.w3.org/2000/svg"><rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>Email</a><a class="link-more contact-link" href="https://telmoperiz.github.io/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>Website</a></div>
-</article></div>
-<div class="col-md-6 col-xl-4"><article class="small-card h-100">
-<h3 class="person-name">Myriam Noir</h3>
-<p class="person-affiliation">Universidad Carlos III de Madrid</p><p class="person-tenure mb-2"><strong>With POL-AXES: </strong>April 2025 – October 2025</p>
-<div class="contact-links"><a class="contact-link" href="mailto:myriamnoir.research@gmail.com"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17" xmlns="http://www.w3.org/2000/svg"><rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>Email</a><a class="link-more contact-link" href="https://www.myriamnoir.com/home" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>Website</a></div>
-</article></div>
-<div class="col-md-6 col-xl-4"><article class="small-card h-100">
-<h3 class="person-name">Sara Ynes Gonzales Santisteban</h3>
-<p class="person-affiliation">Research collaborator</p><p class="person-tenure mb-2"><strong>With POL-AXES: </strong>March 2026 – Present</p>
-<div class="contact-links"><a class="contact-link" href="mailto:saraynes.gs@gmail.com"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17" xmlns="http://www.w3.org/2000/svg"><rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>Email</a></div>
-</article></div>
-</div>
-</section>
-<!-- RESEARCH: broad team interests -->
-<section class="page-section" id="research">
-<span class="section-kicker">What we study</span>
-<h2 class="section-heading display-5">Research</h2>
-<div class="row g-4">
-<div class="col-md-6"><article class="small-card"><h3>Political Opinions &amp; Survey Methods</h3><p>Developing methods for identifying patterns of meaning, similarities, and differences in political opinions across respondents.</p></article></div>
-<div class="col-md-6"><article class="small-card"><h3>Topological Data Analysis</h3><p>Studying mathematical and computational tools for examining the shape and structure of complex data.</p></article></div>
-</div>
-<!-- Add verified publications, working papers, or a research image here. -->
-</section>
-<!-- CURRENT PROJECTS: three research strands -->
-<section class="page-section" id="projects">
-<span class="section-kicker">Our work</span>
-<h2 class="section-heading display-5">Current Projects</h2>
-<div class="row g-4 mb-4">
-<div class="col-lg-4"><article class="small-card">
-<span class="section-kicker">01</span>
-<h3 class="mt-2">Methodological Research</h3>
-<p>Developing and refining methods for identifying shared patterns of meaning and grouping survey respondents by the structure of their opinions.</p>
-<p class="mb-0"><a class="link-more" href="https://doi.org/10.1057/s41599-026-07192-1" rel="noopener noreferrer" target="_blank">Read our Bipolar Class Analysis paper</a></p>
-</article></div>
-<div class="col-lg-4"><article class="small-card">
-<span class="section-kicker">02</span>
-<h3 class="mt-2">Theoretical Research</h3>
-<p>Investigating the theoretical and mathematical foundations of methods for understanding complex data, including problems connected to Topological Data Analysis.</p>
-</article></div>
-<div class="col-lg-4"><article class="small-card">
-<span class="section-kicker">03</span>
-<h3 class="mt-2">Applied Research</h3>
-<p>Applying quantitative methods to substantive social science questions, with a particular focus on political opinion, attitudes, and behavior.</p>
-<p class="mb-0"><strong>POL-AXES Survey:</strong> a cross-national survey of 6,600 respondents across Spain, Germany, and the UK.</p>
-<div class="survey-resources mt-3 pt-3 border-top"><h4 class="h6 fw-bold mb-2">Survey data &amp; documentation</h4>
-<p class="small mb-2">Download the questionnaire codebook or access the publicly archived survey dataset (CSV) on Figshare.</p>
-<div class="d-flex flex-wrap gap-2">
-<a class="btn btn-outline-dark btn-sm" download="" href="downloads/POL-AXES_codebook.pdf">Download codebook (PDF)</a>
-<a class="btn btn-outline-dark btn-sm" href="https://doi.org/10.6084/m9.figshare.32020284" rel="noopener noreferrer" target="_blank">Access survey data (CSV) on Figshare</a>
-</div></div></article></div>
-</div>
-<article class="project-card">
-<span class="section-kicker">Funded research project</span>
-<h3 class="mt-3 mb-3">Charting Political Ideological Landscapes: Fault Lines and Opportunities</h3>
-<p class="section-copy">The project investigates the structure of political opinions through methodological approaches that bring mathematics and the social sciences together. Its applied work includes the POL-AXES Survey.</p>
-<p class="mb-2"><strong>Principal Investigator:</strong> Manuel Cuerno</p>
-<p class="mb-4"><strong>Funding:</strong> Fundación BBVA, 2023 Prismas y Problemas programme.</p>
-<a aria-label="Fundación BBVA website" href="https://www.fbbva.es/" rel="noopener noreferrer" target="_blank"><img alt="Fundación BBVA" class="funding-logo img-fluid" src="images/Fundacion-BBVA_principal.png"/></a>
-</article>
-</section>
-<!-- EVENTS: upcoming and past -->
-<section class="page-section" id="events">
-<span class="section-kicker">Meetings &amp; workshops</span>
-<h2 class="section-heading display-5">Events</h2>
-<div class="row g-4">
-<div class="col-md-6"><article class="small-card">
-<span class="section-kicker">Upcoming · January 27–29, 2027</span>
-<h3 class="mt-2">Topological Data Analysis Conference</h3>
-<p class="mb-0">CUNEF Universidad · Madrid, Spain</p>
-</article></div>
-<div class="col-md-6"><article class="small-card">
-<span class="section-kicker">Past · October 22–23, 2026</span>
-<h3 class="mt-2">MESS 2026 Conference</h3>
-<p>Madrid Empirical Social Sciences · IPP-CSIC, Madrid.</p>
-<p class="mb-0"><a class="link-more" href="https://madridempiricalsocialsciences.github.io/mess2026/" rel="noopener noreferrer" target="_blank">View the MESS event page</a></p>
-</article></div>
-</div>
-</section>
-<!-- CONTACT -->
-<section class="page-section" id="contact">
-<span class="section-kicker">Get in touch</span>
-<h2 class="section-heading display-5">Contact Us</h2>
-<p class="section-copy">For questions about the team, research, and events, please contact us at <a class="link-more contact-link" href="mailto:polaxes@cunef.edu">polaxes@cunef.edu</a>.</p>
-</section>
-<footer class="site-footer"><span>© <span id="year">2026</span> POL-AXES</span><span class="d-block mt-2">Website template by <a href="https://templatesjungle.com/" rel="noopener noreferrer" target="_blank">TemplatesJungle</a></span></footer>
-</div>
-</div>
-</main>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    (function () {
-      const toggle = document.querySelector('.menu-btn');
-      const links = Array.from(document.querySelectorAll('#one-page-menu .nav-link'));
-      if (toggle) {
-        toggle.addEventListener('click', function () {
-          const open = document.body.classList.toggle('nav-open');
-          toggle.setAttribute('aria-expanded', String(open));
-          toggle.textContent = open ? '×' : '☰';
-        });
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta
+      content="POL-AXES is a multidisciplinary research team developing new methods for understanding political opinions and complex social data."
+      name="description"
+    />
+    <title>POL-AXES | Multidisciplinary Research Team</title>
+    <link href="css/vendor.css" rel="stylesheet" />
+    <link
+      crossorigin="anonymous"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css"
+      integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9"
+      rel="stylesheet"
+    />
+    <link href="polaxes_style_blue_red.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --pol-navy: #192e53;
+        --pol-red: #a73b45;
+        --pol-text: #273142;
+        --pol-line: #e2e7ee;
       }
-      links.forEach(function (link) {
-        link.addEventListener('click', function () {
-          document.body.classList.remove('nav-open');
-          if (toggle) { toggle.setAttribute('aria-expanded', 'false'); toggle.textContent = '☰'; }
-        });
-      });
-      const sections = document.querySelectorAll('main section[id]');
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              links.forEach(function (link) {
-                link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
-              });
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: Roboto, Arial, sans-serif;
+        color: var(--pol-text);
+        background: #fff;
+      }
+      #header-nav {
+        z-index: 1020;
+        border-right: 1px solid var(--pol-line);
+        overflow-y: auto;
+      }
+      .site-logo img {
+        max-width: 185px;
+      }
+      #one-page-menu .nav-link {
+        color: var(--pol-navy);
+        padding: 0.65rem 0;
+        font-weight: 500;
+      }
+      #one-page-menu .nav-link:hover,
+      #one-page-menu .nav-link.active {
+        color: var(--pol-red);
+      }
+      .email-links a {
+        color: var(--pol-navy);
+        text-decoration: none;
+        font-size: 0.93rem;
+        overflow-wrap: anywhere;
+      }
+      .email-links a:hover {
+        color: var(--pol-red);
+      }
+      .menu-btn {
+        display: none;
+      }
+      .page-section {
+        padding: 5.5rem 0;
+        border-bottom: 1px solid var(--pol-line);
+        scroll-margin-top: 24px;
+      }
+      .section-kicker {
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-weight: 700;
+        color: var(--pol-red);
+        font-size: 0.78rem;
+      }
+      .section-heading {
+        font-weight: 700;
+        color: var(--pol-navy);
+        margin: 0.65rem 0 1.6rem;
+      }
+      .intro-title {
+        font-size: clamp(3.3rem, 8vw, 7.4rem);
+        letter-spacing: -0.055em;
+        font-weight: 900;
+        line-height: 0.96;
+        color: var(--pol-navy);
+      }
+      .lead-statement {
+        font-size: clamp(1.2rem, 2vw, 1.65rem);
+        line-height: 1.4;
+        color: var(--pol-navy);
+        font-weight: 500;
+      }
+      .section-copy {
+        line-height: 1.85;
+        font-size: 1.06rem;
+      }
+      .home-logo {
+        width: 100%;
+        max-width: 275px;
+        height: auto;
+      }
+      .home-hero {
+        min-height: 72vh;
+        display: flex;
+        align-items: center;
+      }
+      .small-card {
+        height: 100%;
+        padding: 1.65rem;
+        border: 1px solid var(--pol-line);
+        border-radius: 0.55rem;
+        background: #fff;
+      }
+      .small-card h3 {
+        color: var(--pol-navy);
+        font-size: 1.25rem;
+        font-weight: 700;
+      }
+      .small-card p:last-child {
+        margin-bottom: 0;
+      }
+      .person-name {
+        font-size: 1.2rem;
+        margin-bottom: 0.4rem;
+      }
+      .person-affiliation {
+        font-size: 0.94rem;
+        color: #667183;
+      }
+      .project-card {
+        background: #f8f9fc;
+        padding: clamp(1.5rem, 3.5vw, 3rem);
+        border-left: 4px solid var(--pol-red);
+      }
+      .project-card h3 {
+        color: var(--pol-navy);
+        font-weight: 700;
+      }
+      .funding-logo {
+        max-width: 250px;
+        width: 100%;
+        height: auto;
+      }
+      .project-illustration {
+        max-height: 295px;
+        object-fit: contain;
+      }
+      .link-more {
+        color: var(--pol-red);
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .link-more:hover {
+        text-decoration: underline;
+        color: var(--pol-navy);
+      }
+      .muted-note {
+        color: #647083;
+        font-size: 0.92rem;
+      }
+      .site-footer {
+        color: #667183;
+        font-size: 0.85rem;
+        padding: 1.5rem 0 2.5rem;
+      }
+      @media (max-width: 991.98px) {
+        #header-nav {
+          width: min(290px, 86vw);
+          transform: translateX(-105%);
+          transition: transform 0.25s ease;
+          box-shadow: 8px 0 25px rgba(0, 0, 0, 0.07);
+        }
+        body.nav-open #header-nav {
+          transform: translateX(0);
+        }
+        .menu-btn {
+          display: flex;
+          position: fixed;
+          z-index: 1030;
+          top: 1rem;
+          right: 1rem;
+          width: 46px;
+          height: 46px;
+          border-radius: 50%;
+          align-items: center;
+          justify-content: center;
+          background: #fff !important;
+          box-shadow: 0 1px 12px rgba(0, 0, 0, 0.15);
+          font-size: 1.45rem;
+          color: var(--pol-navy);
+        }
+        .home-hero {
+          min-height: 0;
+          padding-top: 3rem;
+        }
+        .page-section {
+          padding: 4rem 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        #header-nav {
+          transition: none;
+        }
+      }
+
+      .person-tenure {
+        font-size: 0.87rem;
+        color: #566477;
+      }
+      .survey-resources .btn {
+        white-space: normal;
+        text-align: left;
+      }
+    </style>
+    <style>
+      .contact-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.42rem;
+        text-decoration: none;
+        color: var(--pol-red);
+        font-weight: 600;
+      }
+      .contact-link:hover {
+        color: var(--pol-navy);
+        text-decoration: underline;
+      }
+      .contact-link svg {
+        flex-shrink: 0;
+      }
+      .contact-links {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.3rem;
+        margin-top: 0.6rem;
+      }
+    </style>
+    <style>
+      #home {
+        min-height: 100vh;
+        padding-top: 0;
+        padding-bottom: 0;
+        display: flex;
+        align-items: center;
+      }
+      #home .home-hero {
+        min-height: 100vh;
+        width: 100%;
+        padding: 2rem 0;
+      }
+      #home .intro-title {
+        overflow-wrap: normal;
+        word-break: keep-all;
+        white-space: nowrap;
+      }
+      #home .home-logo {
+        max-width: 290px;
+      }
+      .research-area {
+        border-top: 1px solid var(--pol-line);
+        padding-top: 1.5rem;
+      }
+      .research-subheading {
+        font-size: 1.65rem;
+        color: var(--pol-navy);
+        font-weight: 700;
+        margin-bottom: 0.65rem;
+      }
+      .publication {
+        border-bottom: 1px solid var(--pol-line);
+        padding: 1.3rem 0;
+        max-width: 900px;
+      }
+      .publication:last-child {
+        border-bottom: 0;
+      }
+      .publication h4 {
+        font-size: 1.17rem;
+        font-weight: 700;
+        color: var(--pol-navy);
+        margin: 0.35rem 0 0.5rem;
+        line-height: 1.45;
+      }
+      .publication p {
+        line-height: 1.7;
+        margin-bottom: 0.55rem;
+      }
+      .pub-status {
+        font-size: 0.79rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--pol-red);
+        font-weight: 700;
+      }
+      .pub-authors {
+        color: #5a6676;
+        font-size: 0.94rem;
+      }
+      @media (max-width: 991.98px) {
+        #home,
+        #home .home-hero {
+          min-height: 100svh;
+        }
+        #home .intro-title {
+          font-size: clamp(2.8rem, 9vw, 5rem);
+        }
+      }
+      @media (max-width: 575.98px) {
+        #home .home-hero {
+          padding-top: 4.5rem;
+          padding-bottom: 2rem;
+        }
+        #home .home-logo {
+          max-width: 190px;
+        }
+        #home .intro-title {
+          font-size: clamp(2.6rem, 12vw, 4.2rem);
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-body homepage post-template"
+    data-bs-spy="scroll"
+    data-bs-target="#one-page-menu"
+    tabindex="0"
+  >
+    <!-- Mobile navigation toggle -->
+    <button
+      aria-controls="header-nav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+      class="menu-btn border-0"
+      type="button"
+    >
+      ☰
+    </button>
+    <div class="container-fluid overflow-hidden">
+      <header
+        class="col-lg-2 position-fixed px-4 px-xl-5 bg-white h-100"
+        id="header-nav"
+      >
+        <div
+          class="header-wrap d-flex flex-column justify-content-between h-100"
+        >
+          <div class="navigation">
+            <div class="site-logo mt-5">
+              <a aria-label="POL-AXES home" href="#home"
+                ><img
+                  alt="POL-AXES logo"
+                  class="img-fluid"
+                  src="images/main-logo.png"
+              /></a>
+            </div>
+            <nav
+              aria-label="Main navigation"
+              class="vertical-menu my-5"
+              id="one-page-menu"
+            >
+              <ul class="menu-list list-unstyled">
+                <li><a class="nav-link" href="#home">Home</a></li>
+                <li><a class="nav-link" href="#about">About</a></li>
+                <li><a class="nav-link" href="#team">Our Team</a></li>
+                <li><a class="nav-link" href="#research">Research</a></li>
+                <li><a class="nav-link" href="#projects">Projects</a></li>
+                <li><a class="nav-link" href="#events">Events</a></li>
+                <li><a class="nav-link" href="#contact">Contact Us</a></li>
+              </ul>
+            </nav>
+          </div>
+          <div class="mt-4">
+            <div class="email-links">
+              <a
+                class="py-3 my-3 border-bottom d-flex contact-link"
+                href="mailto:polaxes@cunef.edu"
+                >polaxes@cunef.edu</a
+              >
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="col-lg-10 offset-lg-2">
+        <div class="container">
+          <div class="px-1 mx-1 px-xl-5 mx-xl-5">
+            <!-- HOME: team identity, not the title of a funded project -->
+            <section class="page-section" id="home">
+              <div class="row home-hero align-items-center gy-4">
+                <div class="col-lg-4 text-center">
+                  <img
+                    alt="POL-AXES research team logo"
+                    class="home-logo img-fluid"
+                    src="images/banner-image.png"
+                  />
+                </div>
+                <div class="col-lg-8">
+                  <span class="section-kicker"
+                    >Multidisciplinary research team</span
+                  >
+                  <h1 class="intro-title my-3">POL-AXES</h1>
+                  <p class="lead-statement mt-4">
+                    Developing new ways to understand political opinions and
+                    complex social data.
+                  </p>
+                </div>
+              </div>
+            </section>
+            <section class="page-section" id="about">
+              <span class="section-kicker">Who we are</span>
+              <h2 class="section-heading display-5">About POL-AXES</h2>
+              <div class="section-copy">
+                <p>
+                  POL-AXES is a multidisciplinary research team connecting
+                  mathematics and the social sciences to study political
+                  opinions, social behavior, and complex data.
+                </p>
+                <p>
+                  Our research develops methods to identify patterns of meaning
+                  in survey responses and explores Topological Data Analysis
+                  (TDA), which studies the shape and structure of data.
+                </p>
+                <p>
+                  These methodological approaches are developed alongside
+                  empirical research, linking mathematical advances to
+                  substantive questions in sociology, political science, and
+                  economics.
+                </p>
+              </div>
+            </section>
+            <!-- TEAM: membership without PI designation -->
+            <section class="page-section" id="team">
+              <span class="section-kicker">People</span>
+              <h2 class="section-heading display-5">Our Team</h2>
+              <p class="section-copy mb-4">
+                Our team combines expertise in mathematics and the social
+                sciences across several institutions.
+              </p>
+              <div class="row g-3">
+                <div class="col-md-6 col-xl-4">
+                  <article class="small-card h-100">
+                    <h3 class="person-name">Manuel Mellado Cuerno</h3>
+                    <p class="person-affiliation">CUNEF Universidad</p>
+                    <p class="person-tenure mb-2">
+                      <strong>With POL-AXES: </strong>December 2024 – Present
+                    </p>
+                    <div class="contact-links">
+                      <a
+                        class="contact-link"
+                        href="mailto:manuel.mellado@cunef.edu"
+                        ><svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="17"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.8"
+                          viewbox="0 0 24 24"
+                          width="17"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <rect
+                            height="16"
+                            rx="2"
+                            width="20"
+                            x="2"
+                            y="4"
+                          ></rect>
+                          <path
+                            d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"
+                          ></path></svg
+                        >Email</a
+                      ><a
+                        class="link-more contact-link"
+                        href="https://manuelcuerno.github.io/personalpage/"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                        ><svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="17"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.8"
+                          viewbox="0 0 24 24"
+                          width="17"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <path d="M2 12h20"></path>
+                          <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                          ></path></svg
+                        >Website</a
+                      >
+                    </div>
+                  </article>
+                </div>
+                <div class="col-md-6 col-xl-4">
+                  <article class="small-card h-100">
+                    <h3 class="person-name">Fernando Galaz-García</h3>
+                    <p class="person-affiliation">Durham University</p>
+                    <p class="person-tenure mb-2">
+                      <strong>With POL-AXES: </strong>December 2024 – Present
+                    </p>
+                    <div class="contact-links">
+                      <a
+                        class="contact-link"
+                        href="mailto:fernando.galaz-garcia@durham.ac.uk"
+                        ><svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="17"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.8"
+                          viewbox="0 0 24 24"
+                          width="17"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <rect
+                            height="16"
+                            rx="2"
+                            width="20"
+                            x="2"
+                            y="4"
+                          ></rect>
+                          <path
+                            d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"
+                          ></path></svg
+                        >Email</a
+                      ><a
+                        class="link-more contact-link"
+                        href="https://duracuk-www01-production.terminalfour.net/departments/academic/mathematical-sciences/research/areas/geometry-and-topology/"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                        ><svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="17"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.8"
+                          viewbox="0 0 24 24"
+                          width="17"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <path d="M2 12h20"></path>
+                          <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                          ></path></svg
+                        >Website</a
+                      >
+                    </div>
+                  </article>
+                </div>
+                <div class="col-md-6 col-xl-4">
+                  <article class="small-card h-100">
+                    <h3 class="person-name">Sergio Galaz-García</h3>
+                    <p class="person-affiliation">CUNEF Universidad</p>
+                    <p class="person-tenure mb-2">
+                      <strong>With POL-AXES: </strong>December 2024 – Present
+                    </p>
+                    <div class="contact-links">
+                      <a
+                        class="contact-link"
+                        href="mailto:sergio.galaz@cunef.edu"
+                        ><svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="17"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.8"
+                          viewbox="0 0 24 24"
+                          width="17"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <rect
+                            height="16"
+                            rx="2"
+                            width="20"
+                            x="2"
+                            y="4"
+                          ></rect>
+                          <path
+                            d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"
+                          ></path></svg
+                        >Email</a
+                      ><a
+                        class="link-more contact-link"
+                        href="https://www.sergiogalazgarcia.com/"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                        ><svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="17"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.8"
+                          viewbox="0 0 24 24"
+                          width="17"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <path d="M2 12h20"></path>
+                          <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                          ></path></svg
+                        >Website</a
+                      >
+                    </div>
+                  </article>
+                </div>
+                <div class="col-md-6 col-xl-4">
+                  <article class="small-card h-100">
+                    <h3 class="person-name">Victoria Pelayo Alvaredo</h3>
+                    <p class="person-affiliation">
+                      Universidad Autónoma de Madrid
+                    </p>
+                    <p class="person-tenure mb-2">
+                      <strong>With POL-AXES: </strong>December 2024 – Present
+                    </p>
+                    <div class="contact-links">
+                      <a
+                        class="contact-link"
+                        href="mailto:victoria.pelayo@uam.es"
+                        ><svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="17"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.8"
+                          viewbox="0 0 24 24"
+                          width="17"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <rect
+                            height="16"
+                            rx="2"
+                            width="20"
+                            x="2"
+                            y="4"
+                          ></rect>
+                          <path
+                            d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"
+                          ></path></svg
+                        >Email</a
+                      ><a
+                        class="link-more contact-link"
+                        href="https://www.uam.es/ciencias/facultad/departamentos/matematicas/listado-pdif"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                        ><svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="17"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.8"
+                          viewbox="0 0 24 24"
+                          width="17"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <path d="M2 12h20"></path>
+                          <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                          ></path></svg
+                        >Website</a
+                      >
+                    </div>
+                  </article>
+                </div>
+                <div class="col-md-6 col-xl-4">
+                  <article class="small-card h-100">
+                    <h3 class="person-name">Telmo Pérez-Izquierdo</h3>
+                    <p class="person-affiliation">
+                      Universidad del País Vasco (UPV/EHU)
+                    </p>
+                    <p class="person-tenure mb-2">
+                      <strong>With POL-AXES: </strong>December 2024 – Present
+                    </p>
+                    <div class="contact-links">
+                      <a
+                        class="contact-link"
+                        href="mailto:telmo.perezizquierdo@ehu.eus"
+                        ><svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="17"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.8"
+                          viewbox="0 0 24 24"
+                          width="17"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <rect
+                            height="16"
+                            rx="2"
+                            width="20"
+                            x="2"
+                            y="4"
+                          ></rect>
+                          <path
+                            d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"
+                          ></path></svg
+                        >Email</a
+                      ><a
+                        class="link-more contact-link"
+                        href="https://telmoperiz.github.io/"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                        ><svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="17"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.8"
+                          viewbox="0 0 24 24"
+                          width="17"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <path d="M2 12h20"></path>
+                          <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                          ></path></svg
+                        >Website</a
+                      >
+                    </div>
+                  </article>
+                </div>
+                <div class="col-md-6 col-xl-4">
+                  <article class="small-card h-100">
+                    <h3 class="person-name">Myriam Noir</h3>
+                    <p class="person-affiliation">
+                      Universidad Carlos III de Madrid
+                    </p>
+                    <p class="person-tenure mb-2">
+                      <strong>With POL-AXES: </strong>April 2025 – October 2025
+                    </p>
+                    <div class="contact-links">
+                      <a
+                        class="contact-link"
+                        href="mailto:myriamnoir.research@gmail.com"
+                        ><svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="17"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.8"
+                          viewbox="0 0 24 24"
+                          width="17"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <rect
+                            height="16"
+                            rx="2"
+                            width="20"
+                            x="2"
+                            y="4"
+                          ></rect>
+                          <path
+                            d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"
+                          ></path></svg
+                        >Email</a
+                      ><a
+                        class="link-more contact-link"
+                        href="https://www.myriamnoir.com/home"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                        ><svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="17"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.8"
+                          viewbox="0 0 24 24"
+                          width="17"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <path d="M2 12h20"></path>
+                          <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                          ></path></svg
+                        >Website</a
+                      >
+                    </div>
+                  </article>
+                </div>
+                <div class="col-md-6 col-xl-4">
+                  <article class="small-card h-100">
+                    <h3 class="person-name">Sara Ynes Gonzales Santisteban</h3>
+                    <p class="person-affiliation">Research collaborator</p>
+                    <p class="person-tenure mb-2">
+                      <strong>With POL-AXES: </strong>March 2026 – Present
+                    </p>
+                    <div class="contact-links">
+                      <a
+                        class="contact-link"
+                        href="mailto:saraynes.gs@gmail.com"
+                        ><svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="17"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.8"
+                          viewbox="0 0 24 24"
+                          width="17"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <rect
+                            height="16"
+                            rx="2"
+                            width="20"
+                            x="2"
+                            y="4"
+                          ></rect>
+                          <path
+                            d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"
+                          ></path></svg
+                        >Email</a
+                      >
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </section>
+            <!-- RESEARCH: broad team interests -->
+            <section class="page-section" id="research">
+              <span class="section-kicker">Articles and working papers</span>
+              <h2 class="section-heading display-5">Research</h2>
+              <p class="section-copy mb-4">
+                Our work brings together methodological innovation, applications
+                to social science, and mathematical foundations. Selected
+                publications and manuscripts are listed below.
+              </p>
+              <div class="research-area mb-5">
+                <h3 class="research-subheading">Methodological Research</h3>
+                <p class="muted-note">
+                  New tools for uncovering how people organize opinions and
+                  patterns of meaning.
+                </p>
+                <article class="publication">
+                  <span class="pub-status">Published · 2026</span>
+                  <h4>
+                    Finding patterns of meaning: reassessing construal
+                    clustering via Bipolar Class Analysis
+                  </h4>
+                  <p class="pub-authors">
+                    Manuel Cuerno, Fernando Galaz-García, Sergio Galaz-García
+                    &amp; Telmo Pérez-Izquierdo
+                  </p>
+                  <p>
+                    Introduces Bipolar Class Analysis (BCA), a clustering method
+                    tailored to bipolar survey responses, with theoretical
+                    foundations, simulations, and empirical applications.
+                  </p>
+                  <p>
+                    <em>Humanities and Social Sciences Communications</em>, 13,
+                    Article 1018 (2026).
+                  </p>
+                  <a
+                    class="link-more"
+                    href="https://doi.org/10.1057/s41599-026-07192-1"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    >Read published article</a
+                  >
+                </article>
+              </div>
+              <div class="research-area mb-5">
+                <h3 class="research-subheading">Applied Research</h3>
+                <p class="muted-note">
+                  Applying mathematical and computational methods to social
+                  phenomena.
+                </p>
+                <article class="publication">
+                  <span class="pub-status">Survey research · Manuscript</span>
+                  <h4>
+                    POL-AXES Survey: Political Opinion &amp; Behavior in
+                    Germany, Spain, and the United Kingdom
+                  </h4>
+                  <p class="pub-authors">
+                    Manuel Cuerno, Fernando Galaz-García, Sergio Galaz-García,
+                    Victoria Pelayo Alvaredo &amp; Telmo Pérez-Izquierdo
+                  </p>
+                  <p>
+                    Introduces a cross-national survey of 6,600 respondents,
+                    examining political attitudes, opinions, and behavior across
+                    three countries.
+                  </p>
+                  <a
+                    class="link-more"
+                    href="https://figshare.com/s/7c28aa32ce8a25bfecbf"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    >Survey repository</a
+                  >
+                </article>
+
+                <article class="publication">
+                  <span class="pub-status">Preprint · 2025</span>
+
+                  <h4>
+                    Quantifying displacement: a gentrification’s consequence via
+                    persistent homology
+                  </h4>
+
+                  <p class="pub-authors">
+                    Rita Rodríguez Vázquez &amp; Manuel Cuerno
+                  </p>
+
+                  <p>
+                    Uses persistent homology to study residential displacement
+                    and changes over time, with an application to Madrid.
+                  </p>
+
+                  <a
+                    class="link-more"
+                    href="https://arxiv.org/abs/2512.10753"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    >Read on arXiv</a
+                  >
+                </article>
+
+                <article class="publication">
+                  <span class="pub-status">Preprint · 2026</span>
+
+                  <h4>
+                    Embattled Identities: Masculinities and Organizational
+                    Behavior in the Iranian Sphere of Influence
+                  </h4>
+
+                  <p class="pub-authors">
+                    Vanessa Zorrilla-Muñoz, Manuel Cuerno &amp; Inés Juaristi
+                  </p>
+
+                  <p>
+                    Analyzes masculinity, caregiving stereotypes, and gender
+                    self-concepts using survey data and Bipolar Class Analysis.
+                  </p>
+
+                  <a
+                    class="link-more"
+                    href="https://osf.io/preprints/socarxiv/hnqw3_v1"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    >Read on SocArXiv</a
+                  >
+                </article>
+              </div>
+              <div class="research-area">
+                <h3 class="research-subheading">Theoretical Research</h3>
+                <p class="muted-note">
+                  Mathematical foundations relevant to geometry, metrics, and
+                  Topological Data Analysis.
+                </p>
+                <article class="publication">
+                  <span class="pub-status">Preprint · 2025</span>
+                  <h4>Metric pairs and tuples in theory and applications</h4>
+                  <p class="pub-authors">
+                    Andrés Ahumada Gómez, Mauricio Che &amp; Manuel Cuerno
+                  </p>
+                  <p>
+                    Studies mathematical foundations of metric pairs and tuples,
+                    including extensions of Gromov–Hausdor-type ideas.
+                  </p>
+                  <a
+                    class="link-more"
+                    href="https://arxiv.org/abs/2505.12735"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    >Read on arXiv</a
+                  >
+                </article>
+              </div>
+            </section>
+            <!-- CURRENT PROJECTS: three research strands -->
+            <section class="page-section" id="projects">
+              <span class="section-kicker">Funding and initiatives</span>
+              <h2 class="section-heading display-5">Projects</h2>
+              <article class="project-card">
+                <span class="section-kicker"
+                  >Funded research project · Fundación BBVA</span
+                >
+                <h3 class="mt-3 mb-3">
+                  Charting Political Ideological Landscapes in Europe:
+                  Faultlines and Opportunities (POL-AXES)
+                </h3>
+                <p class="section-copy">
+                  An interdisciplinary project developing mathematical
+                  approaches to studying political opinions and their underlying
+                  structure. Its empirical work includes the POL-AXES Survey,
+                  conducted in Spain, Germany, and the United Kingdom.
+                </p>
+                <p class="mb-2">
+                  <strong>Principal Investigator:</strong> Manuel Mellado Cuerno
+                </p>
+                <p class="mb-2">
+                  <strong>Institution:</strong> CUNEF Universidad
+                </p>
+                <p class="mb-2">
+                  <strong>Funding:</strong> Fundación BBVA, Prismas y Problemas
+                  2023
+                </p>
+                <p class="mb-4">
+                  <strong>Project dates:</strong> 23 December 2024 – 9 March
+                  2027
+                </p>
+                <a
+                  aria-label="Fundación BBVA website"
+                  href="https://www.fbbva.es/"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><img
+                    alt="Fundación BBVA"
+                    class="funding-logo img-fluid"
+                    src="images/Fundacion-BBVA_principal.png"
+                /></a>
+              </article>
+              <div class="mt-4">
+                <h3 class="research-subheading">POL-AXES Survey</h3>
+                <p class="section-copy">
+                  Our cross-national survey includes 6,600 respondents across
+                  Spain, Germany, and the United Kingdom. Explore the survey
+                  resources below.
+                </p>
+                <div class="survey-resources d-flex flex-wrap gap-2">
+                  <a
+                    class="btn btn-outline-dark btn-sm"
+                    download=""
+                    href="downloads/POL-AXES_codebook.pdf"
+                    >Download codebook (PDF)</a
+                  ><a
+                    class="btn btn-outline-dark btn-sm"
+                    href="https://doi.org/10.6084/m9.figshare.32020284"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    >Access survey data (CSV) on Figshare</a
+                  >
+                </div>
+              </div>
+            </section>
+            <!-- EVENTS: upcoming and past -->
+            <section class="page-section" id="events">
+              <span class="section-kicker">Meetings &amp; workshops</span>
+              <h2 class="section-heading display-5">Events</h2>
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <article class="small-card">
+                    <span class="section-kicker"
+                      >Upcoming · January 27–29, 2027</span
+                    >
+                    <h3 class="mt-2">Topological Data Analysis Conference</h3>
+                    <p class="mb-0">CUNEF Universidad · Madrid, Spain</p>
+                  </article>
+                </div>
+                <div class="col-md-6">
+                  <article class="small-card">
+                    <span class="section-kicker"
+                      >Past · October 22–23, 2026</span
+                    >
+                    <h3 class="mt-2">MESS 2026 Conference</h3>
+                    <p>Madrid Empirical Social Sciences · IPP-CSIC, Madrid.</p>
+                    <p class="mb-0">
+                      <a
+                        class="link-more"
+                        href="https://madridempiricalsocialsciences.github.io/mess2026/"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                        >View the MESS event page</a
+                      >
+                    </p>
+                  </article>
+                </div>
+              </div>
+            </section>
+            <!-- CONTACT -->
+            <section class="page-section" id="contact">
+              <span class="section-kicker">Get in touch</span>
+              <h2 class="section-heading display-5">Contact Us</h2>
+              <p class="section-copy">
+                For questions about the team, research, and events, please
+                contact us at
+                <a
+                  class="link-more contact-link"
+                  href="mailto:polaxes@cunef.edu"
+                  >polaxes@cunef.edu</a
+                >.
+              </p>
+            </section>
+            <footer class="site-footer">
+              <span>© <span id="year">2026</span> POL-AXES</span
+              ><span class="d-block mt-2"
+                >Website template by
+                <a
+                  href="https://templatesjungle.com/"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >TemplatesJungle</a
+                ></span
+              >
+            </footer>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      (function () {
+        const toggle = document.querySelector(".menu-btn");
+        const links = Array.from(
+          document.querySelectorAll("#one-page-menu .nav-link"),
+        );
+        if (toggle) {
+          toggle.addEventListener("click", function () {
+            const open = document.body.classList.toggle("nav-open");
+            toggle.setAttribute("aria-expanded", String(open));
+            toggle.textContent = open ? "×" : "☰";
+          });
+        }
+        links.forEach(function (link) {
+          link.addEventListener("click", function () {
+            document.body.classList.remove("nav-open");
+            if (toggle) {
+              toggle.setAttribute("aria-expanded", "false");
+              toggle.textContent = "☰";
             }
           });
-        }, { rootMargin: '-15% 0px -70% 0px' });
-        sections.forEach(function (section) { observer.observe(section); });
-      }
-      const year = document.getElementById('year');
-      if (year) year.textContent = String(new Date().getFullYear());
-    })();
-  </script>
-</body>
+        });
+        const sections = document.querySelectorAll("main section[id]");
+        if ("IntersectionObserver" in window) {
+          const observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  links.forEach(function (link) {
+                    link.classList.toggle(
+                      "active",
+                      link.getAttribute("href") === "#" + entry.target.id,
+                    );
+                  });
+                }
+              });
+            },
+            { rootMargin: "-15% 0px -70% 0px" },
+          );
+          sections.forEach(function (section) {
+            observer.observe(section);
+          });
+        }
+        const year = document.getElementById("year");
+        if (year) year.textContent = String(new Date().getFullYear());
+      })();
+    </script>
+  </body>
 </html>
