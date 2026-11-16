@@ -4,7 +4,7 @@ Official website repository for **POL-AXES** — *Charting Political Ideological
 
 POL-AXES is a research project studying political ideology, public opinion, and political attitudes in Europe. Its research includes the **POL-AXES Survey**, conducted in Spain, the United Kingdom, and Germany with 6,600 respondents (2,200 per country).
 
-The project is funded by the **Fundación BBVA** through the *Prismas y Problemas* programme. Its project period runs from **23 December 2024 to 22 December 2026**.
+The project is funded by the **Fundación BBVA** through the *Prismas y Problemas* program. Its project period runs from **23 December 2024 to 9 March 2027**.
 
 ## About this repository
 
@@ -20,7 +20,7 @@ POL-AXES_web/
 ├── js/              # JavaScript files
 ├── images/          # Website images and logos
 ├── downloads/       # Downloadable materials (where approved for sharing)
-├── .gitignore       # Files excluded from version control
+├── .gitignore       # Files excluded from version control (.DS_Store, .Rhistory)
 └── README.md        # Project documentation
 ```
 
@@ -48,7 +48,7 @@ Then visit <http://localhost:8000> in your browser. Stop the server with `Ctrl+C
 
 For substantial or overlapping changes, use a separate branch and open a pull request for review.
 
-> **Note:** The repository's `.gitignore` excludes selected older HTML/CSS versions and temporary files. Git history provides version tracking, so avoid creating duplicate versioned copies such as `index_v2.html` unless necessary.
+> **Note:** Git history provides version tracking, so avoid creating duplicate versioned copies such as `index_v2.html` unless necessary.
 
 ## Data and downloadable resources
 
@@ -56,14 +56,14 @@ The `downloads/` directory may contain research materials. **Only add datasets, 
 
 ## Contact
 
-For enquiries about the research project or website:
+For inquiries about the research project or website:
 
 **POL-AXES research team**  
 Email: [polaxes@cunef.edu](mailto:polaxes@cunef.edu)
 
-## Funding acknowledgement
+## Funding acknowledgment
 
-POL-AXES (*Charting Political Ideological Landscapes in Europe: Fault Lines and Opportunities*) is supported by **Fundación BBVA**, *Prismas y Problemas* programme.
+POL-AXES (*Charting Political Ideological Landscapes in Europe: Fault Lines and Opportunities*) is supported by **Fundación BBVA**, *Prismas y Problemas* program.
 
 ## License
 
