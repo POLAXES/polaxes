@@ -1,12 +1,12 @@
 # Resumen del proyecto — Web POL-AXES
-_(Máx. 150 líneas. Última actualización: 2026-11-16, Sara)_
+_(Máx. 150 líneas. Última actualización: 2026-11-25, Sara)_
 
 ## Objetivo
 Mantener la web oficial de POL-AXES (Fundación BBVA, *Prismas y Problemas* 2023; 23-12-2024 → 9-03-2027). Repo privado **SaraynesGS/POL-AXES_web**, compartido Sara + Manuel. (Detalle en CLAUDE.md.)
 
 ## Estructura
 - `index.html` (página única): `#home`, `#about`, `#team`, `#research`, `#projects`, `#events`, `#contact`.
-- `style.css`, `css/vendor.css`, `js/{script,plugins,jquery-1.11.0.min}.js`.
+- Estilos propios: bloques `<style>` dentro de `index.html`. `style.css` (plantilla Julie) no se carga. `css/vendor.css`, `js/{script,plugins,jquery-1.11.0.min}.js`.
 - `images/`: `main-logo.png`, `banner-image.png`, logos Fundación BBVA.
 - `downloads/`: `POL-AXES_Data.csv` (no enlazado: los datos se sirven en Figshare; se mantiene en el repo por decisión de Sara) y `POL-AXES_codebook.pdf`.
 - Seguimiento: `CLAUDE.md`, `resumen.md`, `diario.md`. `.gitignore` excluye `.DS_Store` y `.Rhistory`.
@@ -17,6 +17,7 @@ Mantener la web oficial de POL-AXES (Fundación BBVA, *Prismas y Problemas* 2023
 - 2026-11-03: actualizadas estructura y publicaciones de investigación.
 - 2026-11-16: montada la forma de trabajo con Claude (CLAUDE.md, diario, resumen), copiada de la carpeta "Northern Ireland".
 - 2026-11-16 (Sara): codebook renombrado sin espacio (404 resuelto); fechas unificadas a 23-12-2024 → 9-03-2027 (las de la web); README sin la línea de `.gitignore` del árbol; enlace a la página de las Jornadas de Topología de Datos 2027 en #events.
+- 2026-11-25 (Sara): quitado de `index.html` el `<link>` a `polaxes_style_blue_red.css`, que nunca existió y daba 404 (aviso de Manuel). Los estilos propios están en los `<style>` de `index.html`; documentado en CLAUDE.md, resumen y README. Revisado en navegador (escritorio y móvil): sin cambios visuales.
 
 ## Decisiones clave
 - Seguimiento: `diario.md` (todo, por día y persona) + `resumen.md` (≤150 líneas, único archivo a leer al empezar).
@@ -26,4 +27,5 @@ Mantener la web oficial de POL-AXES (Fundación BBVA, *Prismas y Problemas* 2023
 
 ## Próximos pasos
 - Revisión general de la web con agentes frescos (enlaces, imágenes, descargas, contenido, móvil).
-- Manuel: confirmar acceso al repo y clonarlo.
+- Decidir si se borran `style.css` (plantilla, no se carga) y `js/script.js`, `plugins.js`, jQuery (tampoco se cargan).
+- Manuel: confirmar acceso al repo y clonarlo (último commit: `6619db7`).

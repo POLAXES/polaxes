@@ -29,7 +29,7 @@ Repo privado en GitHub: **SaraynesGS/POL-AXES_web** (`origin`, rama `main`).
 
 ## Trabajo agéntico (somos fans de segmentar)
 Para no saturar el contexto de la conversación principal:
-- **Delega en subagentes** las tareas que impliquen leer mucho (`index.html` tiene >1.100 líneas, `style.css`, el CSV de descargas, PDFs), búsquedas amplias o cambios largos. Pídeles que devuelvan **solo conclusiones**, no volcados de código.
+- **Delega en subagentes** las tareas que impliquen leer mucho (`index.html` tiene >1.100 líneas, el CSV de descargas, PDFs), búsquedas amplias o cambios largos. Pídeles que devuelvan **solo conclusiones**, no volcados de código.
 - Lanza subagentes **en paralelo** cuando las tareas sean independientes (p. ej. una sección de la web por agente: team, research, projects, events…).
 - **Revisa siempre con agentes frescos**: tras cada bloque de cambios, uno o varios agentes nuevos (sin el contexto de quien hizo el cambio) revisan el resultado. Dales el código/los archivos, no nuestras conclusiones. Revisiones típicas:
   - HTML válido y bien anidado; enlaces internos (`#anclas`) y externos que funcionan; imágenes y descargas que existen.
@@ -42,7 +42,7 @@ Para no saturar el contexto de la conversación principal:
 
 ## Estructura del repo
 - `index.html` — página única con secciones `#home`, `#about`, `#team`, `#research`, `#projects`, `#events`, `#contact`.
-- `style.css` — estilos principales (propio); `css/` — `vendor.css` y `ajax-loader.gif` (de terceros).
+- `index.html` — contiene **los estilos propios de la web** (bloques `<style>` en el `<head>`, colores `--pol-navy`/`--pol-red`): los cambios de diseño se hacen ahí. `style.css` — hoja de la plantilla original (Julie, TemplatesJungle), **no se carga**; `css/` — `vendor.css` y `ajax-loader.gif` (de terceros).
 - `js/` — `script.js` (propio); `plugins.js` y `jquery-1.11.0.min.js` (de terceros).
 - `images/` — logo, banner, logos Fundación BBVA.
 - `downloads/` — `POL-AXES_Data.csv` (~3 MB; la web **no** lo enlaza: los datos se sirven en Figshare, pero se mantiene en el repo) y `POL-AXES_codebook.pdf`. **Solo material aprobado para redistribución.**

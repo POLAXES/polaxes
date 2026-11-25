@@ -38,3 +38,11 @@
   - README: "9 March" sin cero y "programme" → "program" (ortografía americana, como la web).
 - Pendiente de decidir: `.DS_Store` y `.Rhistory` no se suben; ¿crear `.gitignore` mínimo? ¿CLAUDE.md, diario.md y resumen.md en el repo, si la web se sirve con GitHub Pages?
 - Sara decide crear `.gitignore` mínimo (`.DS_Store`, `.Rhistory`) y volver a listarlo en el árbol del README. El `</p>` de la tarjeta TDA ya estaba añadido (comprobado).
+- Commit `6619db7` ("Set up Claude workflow files and fix website details") y push a `origin/main`.
+
+## 2026-11-25
+### Sara
+- Manuel avisó (vía su Claude) de que `index.html` cargaba `polaxes_style_blue_red.css`, que no está en el repo. Diagnóstico: el archivo no ha existido nunca (ni en git ni en el equipo de Sara); el `<link>` venía del commit inicial y solo daba un 404. Los estilos propios (azul `--pol-navy #192e53` / rojo `--pol-red #a73b45`) están en los bloques `<style>` de `index.html` (líneas ~26–331), que cubren todas las clases propias salvo `vertical-menu`. `style.css` es la hoja de la plantilla Julie (TemplatesJungle), no se carga y solo coincide con 7/86 clases → no conviene cargarla.
+- Eliminado el `<link>` huérfano de `index.html`. Actualizados `CLAUDE.md`, `resumen.md` y `README.md`: los estilos van en `index.html`; `style.css` no se carga.
+- Pendiente de decidir: borrar o no `style.css`. Observado también que `js/script.js`, `plugins.js` y jQuery no se cargan en `index.html` (solo Bootstrap + `<script>` inline).
+- Comprobada la web en local (escritorio y móvil): se ve bien. Commit y push.
