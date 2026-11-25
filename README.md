@@ -14,10 +14,8 @@ This repository contains the source files and assets for the POL-AXES project we
 
 ```text
 POL-AXES_web/
-├── index.html       # Main website page
-├── style.css        # Original template stylesheet (not loaded; site styles are inline in index.html)
-├── css/             # Additional stylesheets and CSS assets
-├── js/              # JavaScript files
+├── index.html       # Main website page (site styles and scripts are inline)
+├── css/             # Base template stylesheet (vendor.css)
 ├── images/          # Website images and logos
 ├── downloads/       # Downloadable materials (where approved for sharing)
 ├── .gitignore       # Files excluded from version control (.DS_Store, .Rhistory)

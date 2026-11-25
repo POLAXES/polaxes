@@ -42,9 +42,8 @@ Para no saturar el contexto de la conversación principal:
 
 ## Estructura del repo
 - `index.html` — página única con secciones `#home`, `#about`, `#team`, `#research`, `#projects`, `#events`, `#contact`.
-- `index.html` — contiene **los estilos propios de la web** (bloques `<style>` en el `<head>`, colores `--pol-navy`/`--pol-red`): los cambios de diseño se hacen ahí. `style.css` — hoja de la plantilla original (Julie, TemplatesJungle), **no se carga**; `css/` — `vendor.css` y `ajax-loader.gif` (de terceros).
-- `js/` — `script.js` (propio); `plugins.js` y `jquery-1.11.0.min.js` (de terceros).
-- `images/` — logo, banner, logos Fundación BBVA.
+- `index.html` — contiene **los estilos propios de la web** (bloques `<style>` en el `<head>`, colores `--pol-navy`/`--pol-red`) y el JavaScript (`<script>` al final, más Bootstrap 5.3.1 por CDN): los cambios de diseño se hacen ahí. `css/vendor.css` — hoja de la plantilla original (Julie, TemplatesJungle), de terceros; se carga y da estilo base (contenedores, títulos, botones).
+- `images/` — logo POL-AXES, banner y logo de la Fundación BBVA.
 - `downloads/` — `POL-AXES_Data.csv` (~3 MB; la web **no** lo enlaza: los datos se sirven en Figshare, pero se mantiene en el repo) y `POL-AXES_codebook.pdf`. **Solo material aprobado para redistribución.**
 - `README.md` — documentación pública del repo (en inglés).
 - `.gitignore` — excluye `.DS_Store` y `.Rhistory`; añadir ahí otros temporales que aparezcan.

@@ -46,3 +46,6 @@
 - Eliminado el `<link>` huérfano de `index.html`. Actualizados `CLAUDE.md`, `resumen.md` y `README.md`: los estilos van en `index.html`; `style.css` no se carga.
 - Pendiente de decidir: borrar o no `style.css`. Observado también que `js/script.js`, `plugins.js` y jQuery no se cargan en `index.html` (solo Bootstrap + `<script>` inline).
 - Comprobada la web en local (escritorio y móvil): se ve bien. Commit y push.
+- Limpieza de archivos no usados (`git rm`): `style.css`, `js/` entera (`script.js`, `plugins.js`, `jquery-1.11.0.min.js`), `css/ajax-loader.gif`, `images/Fundacion-BBVA_Secundario.png`. Ninguno se referenciaba desde `index.html` ni `vendor.css`. Borrado también `.Rhistory` local (vacío, ignorado). Se mantienen `css/vendor.css` (sí se carga: estilo base de contenedores, títulos, botones) y `downloads/POL-AXES_Data.csv` (decisión de Sara).
+- Estructura final: `index.html` (estilos y JS inline + Bootstrap CDN), `css/vendor.css`, `images/` (3), `downloads/` (2), docs. Actualizados CLAUDE.md, README.md y resumen.md.
+- Comprobada en local (escritorio y móvil): se ve igual. Commit y push.

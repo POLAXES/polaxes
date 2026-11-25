@@ -6,8 +6,8 @@ Mantener la web oficial de POL-AXES (Fundación BBVA, *Prismas y Problemas* 2023
 
 ## Estructura
 - `index.html` (página única): `#home`, `#about`, `#team`, `#research`, `#projects`, `#events`, `#contact`.
-- Estilos propios: bloques `<style>` dentro de `index.html`. `style.css` (plantilla Julie) no se carga. `css/vendor.css`, `js/{script,plugins,jquery-1.11.0.min}.js`.
-- `images/`: `main-logo.png`, `banner-image.png`, logos Fundación BBVA.
+- Estilos propios y JS: dentro de `index.html` (+ Bootstrap 5.3.1 por CDN). `css/vendor.css`: estilo base de la plantilla, sí se carga.
+- `images/`: `main-logo.png`, `banner-image.png`, `Fundacion-BBVA_principal.png`.
 - `downloads/`: `POL-AXES_Data.csv` (no enlazado: los datos se sirven en Figshare; se mantiene en el repo por decisión de Sara) y `POL-AXES_codebook.pdf`.
 - Seguimiento: `CLAUDE.md`, `resumen.md`, `diario.md`. `.gitignore` excluye `.DS_Store` y `.Rhistory`.
 
@@ -27,5 +27,4 @@ Mantener la web oficial de POL-AXES (Fundación BBVA, *Prismas y Problemas* 2023
 
 ## Próximos pasos
 - Revisión general de la web con agentes frescos (enlaces, imágenes, descargas, contenido, móvil).
-- Decidir si se borran `style.css` (plantilla, no se carga) y `js/script.js`, `plugins.js`, jQuery (tampoco se cargan).
-- Manuel: confirmar acceso al repo y clonarlo (último commit: `6619db7`).
+- Manuel: confirmar acceso al repo y clonarlo (hacer `git pull`).
