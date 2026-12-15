@@ -49,3 +49,11 @@
 - Limpieza de archivos no usados (`git rm`): `style.css`, `js/` entera (`script.js`, `plugins.js`, `jquery-1.11.0.min.js`), `css/ajax-loader.gif`, `images/Fundacion-BBVA_Secundario.png`. Ninguno se referenciaba desde `index.html` ni `vendor.css`. Borrado también `.Rhistory` local (vacío, ignorado). Se mantienen `css/vendor.css` (sí se carga: estilo base de contenedores, títulos, botones) y `downloads/POL-AXES_Data.csv` (decisión de Sara).
 - Estructura final: `index.html` (estilos y JS inline + Bootstrap CDN), `css/vendor.css`, `images/` (3), `downloads/` (2), docs. Actualizados CLAUDE.md, README.md y resumen.md.
 - Comprobada en local (escritorio y móvil): se ve igual. Commit y push.
+
+## 2026-12-15
+### Sara
+- Cambios pedidos por Fernando Galaz-García (correo de feedback sobre la web):
+  - Enlace de Fernando: `terminalfour.net/...geometry-and-topology/` → `https://www.durham.ac.uk/staff/fernando-galaz-garcia/`.
+  - Myriam Noir: su web personal (`myriamnoir.com/home`) ya no existe → quitado el enlace "Website" (se mantiene el email).
+  - Artículo publicado de la encuesta (Scientific Data, `https://www.nature.com/articles/s41597-026-08839-z`): enlace "Read the article" en la publicación (estado cambiado de "Survey research · Manuscript" a "Data descriptor · Scientific Data · 2026") y botón nuevo en el apartado "POL-AXES Survey".
+- Pendiente: enviar a Fernando el enlace actualizado cuando esté publicado.

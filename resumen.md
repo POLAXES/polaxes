@@ -18,6 +18,7 @@ Mantener la web oficial de POL-AXES (Fundación BBVA, *Prismas y Problemas* 2023
 - 2026-11-16: montada la forma de trabajo con Claude (CLAUDE.md, diario, resumen), copiada de la carpeta "Northern Ireland".
 - 2026-11-16 (Sara): codebook renombrado sin espacio (404 resuelto); fechas unificadas a 23-12-2024 → 9-03-2027 (las de la web); README sin la línea de `.gitignore` del árbol; enlace a la página de las Jornadas de Topología de Datos 2027 en #events.
 - 2026-11-25 (Sara): quitado de `index.html` el `<link>` a `polaxes_style_blue_red.css`, que nunca existió y daba 404 (aviso de Manuel). Los estilos propios están en los `<style>` de `index.html`; documentado en CLAUDE.md, resumen y README. Revisado en navegador (escritorio y móvil): sin cambios visuales.
+- 2026-12-15 (Sara): cambios de Fernando: su enlace a Durham corregido, quitado el enlace muerto a la web de Myriam Noir, añadido el artículo publicado en Scientific Data (publicación + apartado de la encuesta).
 
 ## Decisiones clave
 - Seguimiento: `diario.md` (todo, por día y persona) + `resumen.md` (≤150 líneas, único archivo a leer al empezar).
